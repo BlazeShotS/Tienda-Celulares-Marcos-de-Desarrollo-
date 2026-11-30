@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movil Tech</title>
+<!-- ========== BOOTSTRAP 5 + FUENTE (en tu proyecto van en _Layout.cshtml) ========== -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========== CSS GLOBAL (pegar en tu site.css) ========== */
+/* Paleta de tu proyecto: carbón oscuro + azul primario + verde (botón Comprar) + fondos claros */
+:root{
+  --ink:#12161c; --ink-2:#1a2029; --nav:#161b22; --foot:#0e1218;
+  --blue:#2f6fed; --blue-d:#2259c9; --blue-soft:#e8f0fe; --green:#1e8a5a; --green-d:#177048;
+  --bg:#f2f4f8; --text:#1b2330; --muted:#6a7485; --line:#e3e7ee; --ease:cubic-bezier(.22,.8,.3,1);
+}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:.93rem;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+a{color:var(--blue);text-decoration:none;font-weight:600;transition:color .2s} a:hover{color:var(--blue-d)}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,24px) scale(1.12)}}
+[data-view]:not([hidden]){animation:fadeUp .55s var(--ease) both}
+
+/* ---------- Botones y campos ---------- */
+.btn{position:relative;overflow:hidden;border-radius:10px;font-weight:600;font-size:.9rem;padding:.68rem 1.25rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s,color .25s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.98)}
+.btn .i{width:16px;height:16px;transition:transform .25s var(--ease)} .btn:hover .i{transform:translateX(3px)}
+.btn-blue{background:linear-gradient(180deg,#3d7bf0,#2a63d8);border:0;color:#fff;box-shadow:0 6px 16px rgba(47,111,237,.28)}
+.btn-blue:hover{color:#fff;box-shadow:0 10px 22px rgba(47,111,237,.36)}
+.btn-green{background:var(--green);border:0;color:#fff;box-shadow:0 6px 16px rgba(30,138,90,.25)}
+.btn-green:hover{background:var(--green-d);color:#fff}
+.btn-soft{background:#fff;border:1px solid var(--line);color:var(--text)}
+.btn-soft:hover{border-color:#c7cfdc;color:var(--text);box-shadow:0 6px 14px rgba(18,22,28,.08)}
+.form-label{font-size:.78rem;font-weight:600;color:#3a4456;margin-bottom:.4rem}
+.field{display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,111,237,.12)}
+.field .ico{display:grid;place-items:center;width:44px;background:#f5f7fb;border-right:1px solid var(--line);color:#8a94a8;transition:color .2s,background .2s}
+.field:focus-within .ico{color:var(--blue);background:var(--blue-soft)}
+.field .form-control{border:0;border-radius:0;box-shadow:none;background:transparent;padding:.7rem .9rem;font-size:.9rem}
+.form-select{border-radius:10px;border:1px solid var(--line);font-size:.9rem;padding:.68rem .9rem;transition:border-color .2s,box-shadow .2s}
+.form-select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,111,237,.12)}
+
+/* ---------- Navbar ---------- */
+.mt-navbar{background:var(--nav);position:sticky;top:0;z-index:50;border-bottom:1px solid #232a34}
+.mt-navbar .container-fluid{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:0 1.5rem;gap:1rem;flex-wrap:wrap}
+.mt-brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;font-size:1.02rem}
+.mt-brand:hover{color:#fff}
+.mt-brand .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(180deg,#3d7bf0,#2a63d8);display:grid;place-items:center;color:#fff;transition:transform .3s var(--ease)}
+.mt-brand:hover .mark{transform:rotate(-8deg) scale(1.06)}
+.mt-navbar .nav-link{position:relative;color:#aab3c2;font-weight:500;font-size:.86rem;padding:.5rem .95rem;transition:color .2s}
+.mt-navbar .nav-link::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--blue);border-radius:2px;transition:width .3s var(--ease),left .3s var(--ease)}
+.mt-navbar .nav-link:hover,.mt-navbar .nav-link.active{color:#fff}
+.mt-navbar .nav-link:hover::after,.mt-navbar .nav-link.active::after{left:.95rem;width:calc(100% - 1.9rem)}
+.mt-user{width:38px;height:38px;border-radius:50%;border:1px solid #333c49;background:transparent;color:#cdd4e0;display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
+.mt-user:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ---------- Banner de página ---------- */
+.page-banner{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:16px;padding:1.9rem 2.2rem;margin-bottom:1.8rem}
+.page-banner::before{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(47,111,237,.45),transparent 65%);animation:drift 12s ease-in-out infinite}
+.page-banner h1{position:relative;font-size:1.65rem;font-weight:700;margin:0;letter-spacing:-.01em}
+.page-banner p{position:relative;margin:.25rem 0 0;color:#98a3b6}
+
+/* ---------- LOGIN / REGISTRO (pantalla dividida) ---------- */
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 64px)}
+.auth-side{position:relative;overflow:hidden;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:3rem clamp(2rem,6vw,5.5rem)}
+.auth-side::before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(47,111,237,.42),transparent 65%);animation:drift 14s ease-in-out infinite}
+.auth-side::after{content:"";position:absolute;left:-140px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,111,237,.18),transparent 65%);animation:drift 18s ease-in-out infinite reverse}
+.auth-side>*{position:relative;z-index:1}
+.auth-side h1{font-size:2.2rem;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:.6rem}
+.auth-side .lead-text{color:#8f9aae;max-width:34ch;margin-bottom:2.2rem}
+.feat{display:flex;align-items:center;gap:.85rem;padding:.5rem 0;color:#c4cbd8;font-size:.88rem;transition:transform .3s var(--ease),color .2s}
+.feat:hover{transform:translateX(6px);color:#fff}
+.feat .box{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;color:#7aa2f7;transition:background .25s,border-color .25s}
+.feat:hover .box{background:rgba(47,111,237,.22);border-color:rgba(122,162,247,.4)}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem;background:radial-gradient(900px 500px at 70% 30%,#fbfcff,#eef2f9)}
+.auth-card{width:100%;max-width:410px;background:#fff;border:1px solid #e6eaf2;border-radius:20px;padding:2rem 1.9rem;box-shadow:0 20px 50px rgba(18,22,28,.09);transition:box-shadow .3s,transform .3s var(--ease)}
+.auth-card:hover{box-shadow:0 26px 60px rgba(18,22,28,.13);transform:translateY(-3px)}
+.auth-card.wide{max-width:540px}
+.auth-badge{width:42px;height:42px;border-radius:12px;background:linear-gradient(180deg,#3d7bf0,#2a63d8);color:#fff;display:grid;place-items:center;margin-bottom:1.1rem;box-shadow:0 8px 18px rgba(47,111,237,.3)}
+.auth-card h2{font-size:1.4rem;font-weight:700;margin-bottom:.2rem}
+.auth-card .sub{color:var(--muted);font-size:.86rem;margin-bottom:1.5rem}
+.auth-alt{text-align:center;margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+@media(max-width:900px){.auth{grid-template-columns:1fr;min-height:0}.auth-side{padding:2rem 1.5rem}.auth-side .lead-text,.auth-side .feat{display:none}}
+
+/* ---------- Catálogo ---------- */
+.filters{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem;display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.8rem;box-shadow:0 4px 14px rgba(18,22,28,.04)}
+.filters .form-select{flex:1;min-width:200px}
+.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:100%;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.product:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(18,22,28,.11);border-color:#d3dbea}
+.product-img{height:235px;display:grid;place-items:center;padding:1.2rem;position:relative;background:radial-gradient(circle at 50% 45%,#f9fbff,#e9eef7);overflow:hidden}
+.product-img img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .5s var(--ease)}
+.product:hover .product-img img{transform:scale(1.06)}
+.brand-pill{position:absolute;top:.85rem;left:.85rem;background:var(--blue-soft);color:var(--blue-d);font-size:.7rem;font-weight:600;padding:.28rem .7rem;border-radius:999px;z-index:1}
+.product-body{padding:1.1rem 1.25rem .4rem;flex:1}
+.product-name{font-size:1.05rem;font-weight:700;margin-bottom:.25rem}
+.product-desc{color:var(--muted);font-size:.84rem;margin:0}
+.product-meta{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.25rem 1rem}
+.price{font-size:1.35rem;font-weight:700;letter-spacing:-.01em} .price small{font-size:.78rem;font-weight:600;color:var(--muted);margin-right:.2rem}
+.stock{display:flex;align-items:center;gap:.4rem;font-size:.76rem;font-weight:600;color:var(--muted)}
+.stock::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.product-foot{padding:0 1.25rem 1.25rem}
+
+/* ---------- Carrito ---------- */
+.cart-box{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(18,22,28,.04)}
+.cart-table{margin:0}
+.cart-table th{background:#f7f9fc;color:#4a5568;font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:.95rem 1.2rem;border-bottom:1px solid var(--line)}
+.cart-table td{padding:1rem 1.2rem;vertical-align:middle}
+.cart-empty td{text-align:center;padding:3rem 1rem}
+.cart-empty .ico{width:70px;height:70px;margin:0 auto 1rem;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;animation:drift 8s ease-in-out infinite}
+.cart-empty .ico .i{width:30px;height:30px}
+.cart-empty strong{display:block;font-weight:700;font-size:1.02rem}
+.cart-empty span{color:var(--muted);font-size:.88rem}
+.cart-summary{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.3rem 1.2rem;border-top:1px solid var(--line);background:#fbfcfe}
+.cart-total{color:var(--muted);font-weight:600} .cart-total b{font-size:1.5rem;font-weight:700;color:var(--text);margin-left:.5rem}
+
+/* ---------- Footer ---------- */
+.mt-footer{background:var(--foot);color:#8b95a7;font-size:.85rem;margin-top:0}
+.footer-top{border-bottom:1px solid #1c232d;padding:1.6rem 0}
+.footer-top .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-top strong{color:#fff;font-weight:600;font-size:.98rem}
+.btn-outline-soft{background:transparent;border:1px solid #2c3541;color:#dbe2ee}
+.btn-outline-soft:hover{border-color:var(--blue);background:rgba(47,111,237,.12);color:#fff}
+.footer-main{padding:2.6rem 0 1.4rem}
+.mt-footer h6{color:#fff;font-size:.86rem;font-weight:600;margin-bottom:1rem}
+.mt-footer .col-link{display:block;color:#8b95a7;font-weight:400;padding:.24rem 0;transition:color .2s,transform .25s var(--ease)}
+.mt-footer .col-link:hover{color:#fff;transform:translateX(5px)}
+.footer-bottom{border-top:1px solid #1c232d;margin-top:2rem;padding-top:1.2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.78rem}
+.social{display:flex;gap:.5rem}
+.social a{width:36px;height:36px;border-radius:50%;border:1px solid #2c3541;color:#aab3c2;display:grid;place-items:center;font-size:.72rem;font-weight:700;transition:background .25s,border-color .25s,color .25s,transform .3s var(--ease)}
+.social a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Iconos reutilizables (pegar una vez en _Layout.cshtml, justo después de <body>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10h3M8 14h6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 001 .8h8.9a1 1 0 001-.8L20 7H6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H4"/></symbol>
+  <symbol id="i-adduser" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.5-6 8-6M18 9v6M15 12h6"/></symbol>
+</svg>
+
+<!-- ========== NAVBAR (va en _Layout.cshtml, se muestra en TODAS las páginas) ========== -->
+<nav class="mt-navbar">
+  <div class="container-fluid">
+    <!-- Cambia .mark por tu <img src="tu-logo.png" height="34"> si quieres usar tu logo -->
+    <a href="#" class="mt-brand" data-page="inicio"><span class="mark"><svg class="i"><use href="#i-phone"/></svg></span>Movil Tech</a>
+    <ul class="nav">
+      <li><a class="nav-link" href="#" data-page="inicio">Inicio</a></li>
+      <li><a class="nav-link" href="#" data-page="login">Iniciar sesión</a></li>
+      <li><a class="nav-link" href="#" data-page="registro">Registrarse</a></li>
+      <li><a class="nav-link" href="#" data-page="catalogo">Visualizar Catálogo</a></li>
+      <li><a class="nav-link" href="#" data-page="carrito">Mostrar Carrito</a></li>
+      <li><a class="nav-link" href="#">Servicio</a></li>
+    </ul>
+    <button class="mt-user" aria-label="Usuario"><svg class="i"><use href="#i-user"/></svg></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== PÁGINA: INICIAR SESIÓN ========== -->
+<section id="page-login" data-view>
+  <div class="auth">
+    <aside class="auth-side">
+      <h1>Bienvenido</h1>
+      <p class="lead-text">Ingresa para ver el catálogo, armar tu carrito y comprar desde un solo lugar.</p>
+      <div class="feat"><span class="box"><svg class="i"><use href="#i-box"/></svg></span>Catálogo actualizado con control de stock</div>
+      <div class="feat"><span class="box"><svg class="i"><use href="#i-cart"/></svg></span>Tu carrito siempre a la mano</div>
+      <div class="feat"><span class="box"><svg class="i"><use href="#i-tag"/></svg></span>Ofertas recientes para clientes registrados</div>
+    </aside>
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="auth-badge"><svg class="i"><use href="#i-user"/></svg></div>
+        <h2>Iniciar sesión</h2>
+        <p class="sub">Ingresa tus credenciales para continuar.</p>
+        <div class="mb-3"><label class="form-label">Ingrese su DNI</label>
+          <div class="field"><span class="ico"><svg class="i"><use href="#i-id"/></svg></span><input type="text" class="form-control" placeholder="Ingresa tu DNI"></div></div>
+        <div class="mb-4"><label class="form-label">Ingrese su contraseña</label>
+          <div class="field"><span class="ico"><svg class="i"><use href="#i-lock"/></svg></span><input type="password" class="form-control" placeholder="Ingresa tu contraseña"></div></div>
+        <button class="btn btn-blue w-100"><svg class="i"><use href="#i-login"/></svg>Iniciar sesión</button>
+        <div class="auth-alt">¿No tienes cuenta? <a href="#" data-page="registro">Registrarse</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PÁGINA: REGISTRARSE ========== -->
+<section id="page-registro" data-view hidden>
+  <div class="auth">
+    <aside class="auth-side">
+      <h1>Crea tu cuenta</h1>
+      <p class="lead-text">Solo toma un minuto. Necesitamos unos pocos datos para empezar.</p>
+      <div class="feat"><span class="box"><svg class="i"><use href="#i-user"/></svg></span>Completa tus datos personales</div>
+      <div class="feat"><span class="box"><svg class="i"><use href="#i-shield"/></svg></span>Elige tu DNI y una contraseña segura</div>
+      <div class="feat"><span class="box"><svg class="i"><use href="#i-cart"/></svg></span>Empieza a comprar al instante</div>
+    </aside>
+    <div class="auth-main">
+      <div class="auth-card wide">
+        <div class="auth-badge"><svg class="i"><use href="#i-adduser"/></svg></div>
+        <h2>Registrarse</h2>
+        <p class="sub">Completa el formulario para crear tu cuenta.</p>
+        <div class="row g-3">
+          <div class="col-sm-6"><label class="form-label">Nombre</label><div class="field"><span class="ico"><svg class="i"><use href="#i-user"/></svg></span><input class="form-control" placeholder="Ingrese su nombre"></div></div>
+          <div class="col-sm-6"><label class="form-label">Apellido</label><div class="field"><span class="ico"><svg class="i"><use href="#i-user"/></svg></span><input class="form-control" placeholder="Ingrese su apellido"></div></div>
+          <div class="col-sm-6"><label class="form-label">N° de celular</label><div class="field"><span class="ico"><svg class="i"><use href="#i-phone"/></svg></span><input class="form-control" placeholder="Ingrese su celular"></div></div>
+          <div class="col-sm-6"><label class="form-label">Correo</label><div class="field"><span class="ico"><svg class="i"><use href="#i-mail"/></svg></span><input type="email" class="form-control" placeholder="Ingrese su correo"></div></div>
+          <div class="col-sm-6"><label class="form-label">Id (DNI)</label><div class="field"><span class="ico"><svg class="i"><use href="#i-id"/></svg></span><input class="form-control" placeholder="Ingrese su DNI"></div></div>
+          <div class="col-sm-6"><label class="form-label">Password</label><div class="field"><span class="ico"><svg class="i"><use href="#i-lock"/></svg></span><input type="password" class="form-control" placeholder="Ingrese su contraseña"></div></div>
+        </div>
+        <button class="btn btn-blue w-100 mt-4"><svg class="i"><use href="#i-adduser"/></svg>Registrarse</button>
+        <div class="auth-alt">¿Ya tienes cuenta? <a href="#" data-page="login">Iniciar sesión</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PÁGINA: CATÁLOGO / LISTA DE PRODUCTOS ========== -->
+<section id="page-catalogo" data-view class="container py-5" hidden>
+  <div class="page-banner"><h1>Lista de Productos</h1><p>Los mejores equipos al mejor precio</p></div>
+  <div class="filters">
+    <button class="btn btn-soft">Mostrar todos los productos</button>
+    <select class="form-select"><option>Seleccione una marca</option></select>
+    <button class="btn btn-blue">Buscar</button>
+  </div>
+  <div class="row g-4">
+    <!-- Repite esta columna por cada producto (tu @foreach / template JS) -->
+    <div class="col-sm-6 col-lg-4 col-xl-3">
+      <div class="product">
+        <div class="product-img"><span class="brand-pill">Iphone</span><!-- tu <img src="..." alt="..."> --></div>
+        <div class="product-body"><h5 class="product-name">Iphone 15 Pro Max</h5><p class="product-desc">Iphone del 2023</p></div>
+        <div class="product-meta"><span class="price"><small>S/</small>5000.0</span><span class="stock">Stock: 17</span></div>
+        <div class="product-foot"><button class="btn btn-blue w-100"><svg class="i"><use href="#i-cart"/></svg>Añadir al Carrito</button></div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-4 col-xl-3">
+      <div class="product">
+        <div class="product-img"><span class="brand-pill">Iphone</span></div>
+        <div class="product-body"><h5 class="product-name">Iphone 16 Pro Max</h5><p class="product-desc">El iPhone 16 Pro Max, mejor rendimiento</p></div>
+        <div class="product-meta"><span class="price"><small>S/</small>5500.0</span><span class="stock">Stock: 119</span></div>
+        <div class="product-foot"><button class="btn btn-blue w-100"><svg class="i"><use href="#i-cart"/></svg>Añadir al Carrito</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PÁGINA: CARRITO DE COMPRAS ========== -->
+<section id="page-carrito" data-view class="container py-5" hidden>
+  <div class="page-banner"><h1>Carrito de Compras</h1><p>Revisa tus productos antes de comprar</p></div>
+  <div class="cart-box">
+    <div class="table-responsive">
+      <table class="table cart-table">
+        <thead><tr><th>Producto</th><th>Imagen</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th><th>Acción</th></tr></thead>
+        <tbody>
+          <!-- Tus filas del carrito van aquí; esta fila es el estado vacío -->
+          <tr class="cart-empty"><td colspan="6">
+            <div class="ico"><svg class="i"><use href="#i-cart"/></svg></div>
+            <strong>Tu carrito está vacío.</strong><span>Agrega productos desde el catálogo.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cart-summary">
+      <div class="cart-total">Total:<b>S/ 0.00</b></div>
+      <div class="d-flex gap-2"><button class="btn btn-soft">Volver al catálogo</button><button class="btn btn-green">Comprar<svg class="i"><use href="#i-arrow"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PÁGINA: INICIO (solo vista previa, deja tu inicio actual) ========== -->
+<section id="page-inicio" data-view class="container py-5" hidden>
+  <div class="page-banner"><h1>Inicio</h1><p>Tu página de inicio no cambió; usa el menú para ver las demás pantallas.</p></div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER (va en _Layout.cshtml, se muestra en TODAS las páginas) ========== -->
+<footer class="mt-footer">
+  <div class="footer-top"><div class="container">
+    <strong>Regístrate para recibir las ofertas recientes</strong>
+    <a href="#" class="btn btn-outline-soft" data-page="registro">Registrarme<svg class="i"><use href="#i-arrow"/></svg></a>
+  </div></div>
+  <div class="container footer-main">
+    <div class="row g-4">
+      <div class="col-6 col-md"><h6>Empresa</h6><a class="col-link" href="#">Acerca de Movil Tech</a><a class="col-link" href="#">Equipo Directivo</a><a class="col-link" href="#">Responsabilidad corporativa</a><a class="col-link" href="#">Programadores</a></div>
+      <div class="col-6 col-md"><h6>Noticias y Eventos</h6><a class="col-link" href="#">Sala de empresa</a><a class="col-link" href="#">Eventos</a><a class="col-link" href="#">Blogs</a><a class="col-link" href="#">Biblioteca multimedia</a></div>
+      <div class="col-6 col-md"><h6>Comunidad</h6><a class="col-link" href="#">Asistencia</a><a class="col-link" href="#">Desarrolladores</a><a class="col-link" href="#">Red team</a></div>
+      <div class="col-6 col-md"><h6>Socios de negocios</h6><a class="col-link" href="#">Acerca de Movil Tech</a><a class="col-link" href="#">Equipo Directivo</a><a class="col-link" href="#">Responsabilidad corporativa</a></div>
+      <div class="col-6 col-md"><h6>Inversionistas</h6><a class="col-link" href="#">Relación con Inversionistas</a><a class="col-link" href="#">Información financiera</a><a class="col-link" href="#">Directorio</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Movil Tech. Todos los derechos reservados.</span>
+      <!-- Reemplaza las letras por tus iconos SVG de redes -->
+      <div class="social"><a href="#">f</a><a href="#">ig</a><a href="#">X</a><a href="#">in</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== SOLO VISTA PREVIA: cambia entre pantallas. En tu proyecto NO lo necesitas ========== -->
+<script>
+function iniciarVistaPrevia() {
+  function mostrarPagina(nombre) {
+    document.querySelectorAll('[data-view]').forEach(function (s) { s.hidden = (s.id !== 'page-' + nombre); });
+    document.querySelectorAll('.mt-navbar .nav-link').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.page === nombre);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-page]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); mostrarPagina(a.dataset.page); });
+  });
+  mostrarPagina('login');
+}
+document.addEventListener('DOMContentLoaded', iniciarVistaPrevia);
+</script>
+</body>
+</html>

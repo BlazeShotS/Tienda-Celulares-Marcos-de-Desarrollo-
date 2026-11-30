@@ -16,8 +16,7 @@ public class InicioController {
     @GetMapping("/inicio") 
     public String mostrarLogin() {
         return "Inicio"; 
-    }
-    
+    }    
     
     /*--PARA EL ADMINISTRADOR---*/
     @GetMapping("/index")

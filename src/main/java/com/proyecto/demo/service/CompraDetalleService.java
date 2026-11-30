@@ -47,5 +47,9 @@ public class CompraDetalleService {
         return compraDetalleRepository.findByCompra_IdCompra(idCompra);
     }
 
+    public List<CompraDetalle> listarTodosLosDetalles() {
+        return compraDetalleRepository.findAll();
+    }
+
     
 }

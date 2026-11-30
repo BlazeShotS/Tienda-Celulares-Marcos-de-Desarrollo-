@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.proyecto.demo.controller;
 
 import com.proyecto.demo.model.Administrador;
@@ -17,10 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-/**
- *
- * @author mikel
- */
 
 @Controller
 @RequestMapping("/administrador")
@@ -39,7 +31,7 @@ public class AdministradorController {
     public String dashboard() {
         return "panel"; 
     }
-        
+
     
     
     @PostMapping("/login") // Manejador de la solicitud de inicio de sesión
